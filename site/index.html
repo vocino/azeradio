@@ -64,7 +64,19 @@
       <button type="button" id="ctl-save-id">Save</button>
     </span>
     <button type="button" id="ctl-connect">Connect Spotify</button>
+    <button type="button" id="ctl-guide-toggle" aria-expanded="false" aria-controls="ctl-guide">Setup guide</button>
     <button type="button" id="ctl-disconnect" hidden>Disconnect</button>
+  </div>
+  <div class="ctl-guide" id="ctl-guide" hidden>
+    <p class="ctl-guide-lead">Connect drives your own Spotify from this page: click a zone, it plays on your active device. Spotify only lets an app do that for its owner, so connecting takes a free Spotify developer app of your own. Two minutes, once.</p>
+    <ol>
+      <li>Open the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify developer dashboard</a>, log in with your Spotify account, and create an app. Name it anything, Azeradio works. If it asks which API you are using, pick Web API.</li>
+      <li>In the app's settings, add this redirect URI exactly:
+        <span class="ctl-uri"><code id="ctl-redirect-uri">https://azeradio.vocino.com/</code><button type="button" id="ctl-copy-uri">Copy</button></span>
+      </li>
+      <li>Copy the Client ID from the app page, paste it into the box here, and Save. Spotify asks you to approve, then you are connected.</li>
+    </ol>
+    <p class="ctl-guide-fine">Playback control needs Spotify Premium. Listening on the cards is free either way. Your client ID and tokens stay in this browser; the hub never sees them.</p>
   </div>
 </div>
 

@@ -219,6 +219,10 @@ function initController() {
   var saveIdButton = document.getElementById('ctl-save-id');
   var connectButton = document.getElementById('ctl-connect');
   var disconnectButton = document.getElementById('ctl-disconnect');
+  var guideToggle = document.getElementById('ctl-guide-toggle');
+  var guide = document.getElementById('ctl-guide');
+  var redirectUriEl = document.getElementById('ctl-redirect-uri');
+  var copyUriButton = document.getElementById('ctl-copy-uri');
 
   // What Spotify is doing right now. The poll below is the source of
   // truth; the one-second tick only moves the progress bar between polls.
@@ -257,6 +261,11 @@ function initController() {
     var isConnected = connected();
     connectButton.hidden = isConnected;
     disconnectButton.hidden = !isConnected;
+    if (guideToggle) guideToggle.hidden = isConnected;
+    if (isConnected && guide) {
+      guide.hidden = true;
+      if (guideToggle) guideToggle.setAttribute('aria-expanded', 'false');
+    }
     if (toggle) toggle.textContent = state.isPlaying ? 'Pause' : 'Play';
     if (toggle) toggle.disabled = !isConnected || !state.track;
     if (prev) prev.disabled = !isConnected || !state.track;
@@ -430,11 +439,38 @@ function initController() {
     await api('/me/player/volume?volume_percent=' + level, { method: 'PUT' });
   });
 
+  function setGuide(open) {
+    if (!guide) return;
+    guide.hidden = !open;
+    if (guideToggle) guideToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (redirectUriEl) redirectUriEl.textContent = redirectUri();
+
+  if (guideToggle) {
+    guideToggle.addEventListener('click', function () {
+      setGuide(guide && guide.hidden);
+    });
+  }
+
+  if (copyUriButton) {
+    copyUriButton.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(redirectUri());
+        copyUriButton.textContent = 'Copied';
+      } catch (e) {
+        copyUriButton.textContent = 'Copy failed';
+      }
+      setTimeout(function () { copyUriButton.textContent = 'Copy'; }, 2000);
+    });
+  }
+
   connectButton.addEventListener('click', async function () {
     if (!store(CLIENT_ID_KEY)) {
       idWrap.hidden = false;
+      setGuide(true);
       if (idInput) idInput.focus();
-      setStatus('Paste a Spotify client ID, then Save. The tray app uses the same one.');
+      setStatus('Two minutes of setup, once. The guide below walks it.');
       return;
     }
     setStatus('Sending you to Spotify…');

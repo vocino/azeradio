@@ -314,6 +314,61 @@ main { padding-top: 24px; }
   border-color: var(--accent);
 }
 
+/* Setup guide: opens inside the controller bar, full width, so the
+   steps sit next to the client ID box they feed. */
+.ctl-guide {
+  flex-basis: 100%;
+  max-width: 46rem;
+  padding: 4px 0 8px;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+.ctl-guide-lead { color: var(--text); }
+
+.ctl-guide ol {
+  margin: 10px 0;
+  padding-left: 1.4em;
+}
+
+.ctl-guide li { margin: 8px 0; }
+
+.ctl-guide a { color: var(--accent); }
+
+.ctl-uri {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.ctl-uri code {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  user-select: all;
+}
+
+.ctl-uri button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ctl-uri button:hover { border-color: var(--accent); }
+
+.ctl-guide-fine { font-size: 0.9rem; }
+
 footer {
   margin-top: 48px;
   padding-bottom: 40px;
