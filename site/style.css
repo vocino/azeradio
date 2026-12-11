@@ -19,7 +19,7 @@ body {
   line-height: 1.55;
 }
 
-header, .toolbar, main, footer {
+header, .toolbar, main {
   max-width: 1080px;
   margin: 0 auto;
   padding-left: 20px;
@@ -115,7 +115,7 @@ h1 {
   font-size: 0.95rem;
 }
 
-main { padding-top: 24px; }
+main { padding-top: 24px; padding-bottom: 48px; }
 
 .grid {
   display: grid;
@@ -374,22 +374,6 @@ main { padding-top: 24px; }
 .ctl-uri button:hover { border-color: var(--accent); }
 
 .ctl-guide-fine { font-size: 0.9rem; }
-
-footer {
-  margin-top: 48px;
-  padding-bottom: 40px;
-  color: var(--dim);
-}
-
-footer a {
-  color: var(--text);
-  text-decoration: none;
-  margin-right: 20px;
-}
-
-footer a:hover { color: var(--accent); }
-
-footer .fine { font-size: 0.95rem; }
 
 @media (max-width: 560px) {
   header { padding-top: 32px; }
