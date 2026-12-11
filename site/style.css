@@ -206,16 +206,22 @@ main { padding-top: 24px; }
   padding: 48px 16px;
 }
 
-/* Spotify controller: sticks to the bottom of the screen while the
-   cards scroll above it, so it works as a second-screen controller. */
+/* Spotify controller: pinned to the bottom of the screen while the
+   cards scroll above it, so it works as a second-screen controller.
+   Fixed, not sticky: overflow-x hidden on body breaks sticky. The
+   body gets matching bottom padding from controller.js. */
 .controller {
-  position: sticky;
+  position: fixed;
   bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
+  max-height: 70vh;
+  overflow-y: auto;
   padding: 12px 20px;
   background: var(--panel);
   border-top: 1px solid var(--line);

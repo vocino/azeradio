@@ -218,6 +218,15 @@ function initController() {
   var bar = document.getElementById('controller');
   if (!bar) return;
 
+  // The bar is fixed to the bottom; keep the page clear of it, guide
+  // open or closed, wrapped or not.
+  function padBody() {
+    document.body.style.paddingBottom = bar.offsetHeight + 'px';
+  }
+  padBody();
+  if (window.ResizeObserver) new ResizeObserver(padBody).observe(bar);
+  window.addEventListener('resize', padBody);
+
   var status = document.getElementById('ctl-status');
   var now = document.getElementById('ctl-now');
   var toggle = document.getElementById('ctl-toggle');
@@ -309,7 +318,7 @@ function initController() {
       state.isPlaying = false;
       state.position = 0;
       state.duration = 0;
-      setStatus('Not connected. Play here works without connecting.');
+      setStatus('Hit Connect, or bring your own Spotify ID. Listening here works either way.');
       render();
       return;
     }
@@ -508,7 +517,7 @@ function initController() {
     state.isPlaying = false;
     state.position = 0;
     state.duration = 0;
-    setStatus('Not connected. Play here works without connecting.');
+    setStatus('Hit Connect, or bring your own Spotify ID. Listening here works either way.');
     authChanged();
     render();
   });
