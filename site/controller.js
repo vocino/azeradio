@@ -1,10 +1,14 @@
 // Azeradio controller: play the zone playlists on your own Spotify.
 //
-// Bring-your-own client ID, like the tray app and the old radio page:
-// the ID and the tokens live in this browser's localStorage and nowhere
-// else - the hub is static and never sees them. Auth is PKCE (no secret,
-// none exists to keep). The redirect lands back on the hub root, which
-// is the URI to register in the Spotify app's settings.
+// Two ways in. Guild members on the allowlist just hit Connect: the
+// hub ships Vocino's client ID (GUILD_CLIENT_ID below) and Spotify
+// approves anyone named in that app's dashboard, up to its cap.
+// Everyone else brings their own client ID, like the tray app and the
+// old radio page: the ID and the tokens live in this browser's
+// localStorage and nowhere else - the hub is static and never sees
+// them. A saved ID always wins over the guild one. Auth is PKCE (no
+// secret, none exists to keep). The redirect lands back on the hub
+// root, which is the URI to register in the Spotify app's settings.
 //
 // Connected, a card click plays its playlist on the active Spotify
 // device and the bar below shows what is playing, with transport,
@@ -15,6 +19,9 @@
 var CLIENT_ID_KEY = 'azeradio:client-id';
 var AUTH_KEY = 'azeradio:auth';
 var VERIFIER_KEY = 'azeradio:verifier';
+// Vocino's Spotify app, for allowlisted guild members. Empty disables
+// the one-click path and everyone uses their own ID via the guide.
+var GUILD_CLIENT_ID = '';
 var SCOPES = 'user-modify-playback-state user-read-playback-state';
 var POLL_MS = 5000;
 
@@ -46,6 +53,11 @@ function loadAuth() {
 
 function saveAuth(auth) {
   save(AUTH_KEY, auth ? JSON.stringify(auth) : null);
+}
+
+// A saved bring-your-own ID wins; the guild ID is the fallback.
+function effectiveClientId() {
+  return store(CLIENT_ID_KEY) || GUILD_CLIENT_ID || null;
 }
 
 // The hub root. Register exactly this in the Spotify app's settings.
@@ -118,7 +130,7 @@ async function tokenRequest(fields) {
 }
 
 async function finishAuth(code) {
-  var clientId = store(CLIENT_ID_KEY);
+  var clientId = effectiveClientId();
   var verifier = null;
   try {
     verifier = sessionStorage.getItem(VERIFIER_KEY);
@@ -143,7 +155,7 @@ async function accessToken() {
   var auth = loadAuth();
   if (!auth) return null;
   if (Date.now() < auth.expires - 60000) return auth.access;
-  var clientId = store(CLIENT_ID_KEY);
+  var clientId = effectiveClientId();
   if (!clientId || !auth.refresh) {
     saveAuth(null);
     return null;
@@ -442,6 +454,7 @@ function initController() {
   function setGuide(open) {
     if (!guide) return;
     guide.hidden = !open;
+    if (open && idWrap) idWrap.hidden = false;
     if (guideToggle) guideToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
@@ -466,7 +479,8 @@ function initController() {
   }
 
   connectButton.addEventListener('click', async function () {
-    if (!store(CLIENT_ID_KEY)) {
+    var clientId = effectiveClientId();
+    if (!clientId) {
       idWrap.hidden = false;
       setGuide(true);
       if (idInput) idInput.focus();
@@ -474,7 +488,7 @@ function initController() {
       return;
     }
     setStatus('Sending you to Spotify…');
-    await beginAuth(store(CLIENT_ID_KEY));
+    await beginAuth(clientId);
   });
 
   saveIdButton.addEventListener('click', async function () {
