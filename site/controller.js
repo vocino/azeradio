@@ -21,7 +21,7 @@ var AUTH_KEY = 'azeradio:auth';
 var VERIFIER_KEY = 'azeradio:verifier';
 // Vocino's Spotify app, for allowlisted guild members. Empty disables
 // the one-click path and everyone uses their own ID via the guide.
-var GUILD_CLIENT_ID = '';
+var GUILD_CLIENT_ID = 'bc01ae58bbd04bf7b711cec2e3b2b8db';
 var SCOPES = 'user-modify-playback-state user-read-playback-state';
 var POLL_MS = 5000;
 
